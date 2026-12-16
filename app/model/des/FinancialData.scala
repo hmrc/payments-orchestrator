@@ -45,7 +45,7 @@ final case class Transaction(
 object Transaction:
   given OFormat[Transaction] = Json.format[Transaction]
 
-final case class Item(clearingDate: Option[LocalDate])
+final case class Item(clearingDate: Option[LocalDate], outgoingPaymentMethod: Option[String])
 
 
 object Item:

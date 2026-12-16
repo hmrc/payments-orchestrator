@@ -38,7 +38,7 @@ object DesData:
 
   val directDebitData: DirectDebitData = DirectDebitData(Some(List(DirectDebitDetails("Tester Surname", "404784", "70872490"))))
 
-  private val items: Seq[Item] = Seq(Item(Some(LocalDate.parse("2018-03-31"))))
+  private val items: Seq[Item] = Seq(Item(Some(LocalDate.parse("2018-03-31")), Some("OutgoingPaymentMethod X")))
 
   val financialData: FinancialData =
     FinancialData("VRN", vrn.value, "VATC", "2019-08-20T10:44:05Z", Seq(Transaction("VAT Return Credit Charge", Option("18AC"), Option(items))))
@@ -166,7 +166,8 @@ object DesData:
                 "periodKey":"18AC",
                 "items": [
                   {
-                    "clearingDate":"2018-03-31"
+                    "clearingDate":"2018-03-31",
+                    "outgoingPaymentMethod": "OutgoingPaymentMethod X"
                   }
                 ]
              }
@@ -560,7 +561,8 @@ object DesData:
                            "subItem": "000",
                            "dueDate": "2018-08-24",
                            "amount": 5.56,
-                           "clearingDate": "2018-03-31"
+                           "clearingDate": "2018-03-31",
+                           "outgoingPaymentMethod": "OutgoingPaymentMethod X"
                        }
                    ]
                }
